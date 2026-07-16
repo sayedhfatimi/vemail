@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="vemail">
+  <rect width="512" height="512" rx="114" fill="#3E5F8B"/>
+  <rect x="150" y="206" width="212" height="134" rx="20" fill="#FFFFFF"/>
+  <polyline points="164,214 256,288 348,214" fill="none" stroke="#3E5F8B" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
