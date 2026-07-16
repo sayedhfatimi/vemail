@@ -10,6 +10,10 @@ import authConfig from "./auth.config";
 
 const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
 
+// A redeemed invite authorizes signup only for this long after the accept page
+// presented its token — keeps the redeem→signup window short.
+const INVITE_REDEEM_WINDOW_MS = 30 * 60 * 1000; // 30 minutes
+
 // Component client: bridges Convex <-> Better Auth and exposes helpers.
 export const authComponent = createClient<DataModel>(components.betterAuth);
 
@@ -32,14 +36,21 @@ async function assertSignupAllowed(
   const normalized = (email ?? "").toLowerCase();
   const now = Date.now();
   const invites = await db.query("invites").collect();
+  // Allow only when a pending invite for this email was REDEEMED (its raw token
+  // presented on the accept page) within the window — knowing the invited email
+  // is not enough; the invite link must have been possessed.
   const match = invites.find(
     (i) =>
       i.status === "pending" &&
       i.expiresAt > now &&
-      (i.email ?? "").toLowerCase() === normalized,
+      (i.email ?? "").toLowerCase() === normalized &&
+      typeof i.redeemedAt === "number" &&
+      now - i.redeemedAt < INVITE_REDEEM_WINDOW_MS,
   );
   if (!match) {
-    throw new Error("Registration on this instance is by invitation only.");
+    throw new Error(
+      "Registration is by invitation only — open your invite link to continue.",
+    );
   }
   // Consume the invite (single-use).
   await db.patch(match._id, {

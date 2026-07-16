@@ -97,6 +97,10 @@ export const redeem = mutation({
     ) {
       return { valid: false as const };
     }
+    // Mark the invite as redeemed — this is what authorizes the subsequent
+    // signup (the auth create-hook requires a recent redemption, so possessing
+    // the raw token is required, not just knowing the invited email).
+    await ctx.db.patch(invite._id, { redeemedAt: Date.now() });
     return { valid: true as const, email: invite.email ?? null };
   },
 });

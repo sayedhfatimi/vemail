@@ -44,6 +44,10 @@ export default defineSchema({
     ),
     status: inviteStatusValidator,
     expiresAt: v.number(),
+    // Set when the raw token is presented on the accept page. Signup is only
+    // allowed for an invite that was redeemed (proving the link was possessed)
+    // within a short window — the email match alone is NOT sufficient.
+    redeemedAt: v.optional(v.number()),
     acceptedUserId: v.optional(v.string()),
     createdAt: v.number(),
   }).index("by_token", ["tokenHash"]),
