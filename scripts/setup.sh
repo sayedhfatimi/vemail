@@ -24,7 +24,7 @@
 set -e
 
 INSTANCE_NAME="${CONVEX_INSTANCE_NAME:-vemail}"
-BACKEND_IMAGE="${CONVEX_BACKEND_IMAGE:-ghcr.io/get-convex/convex-backend:latest}"
+BACKEND_IMAGE="${CONVEX_BACKEND_IMAGE:-ghcr.io/convex/convex-backend:latest}"
 
 for bin in docker openssl; do
   if ! command -v "$bin" >/dev/null 2>&1; then
